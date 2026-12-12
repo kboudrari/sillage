@@ -15,7 +15,13 @@ Download the ZIP for an Apple Silicon Mac running macOS 14.2 or later. Unzip it 
 3. Open Sillage. Select the Bluetooth speaker beside Spotify and the Mac speakers beside the browser. Grant system audio recording access when macOS asks. Audio is forwarded in memory.
 4. Pause each source in turn to check the two outputs.
 
-Select **System output** to release one app’s route. Closing the window keeps routes running. Click the Dock icon to reopen it, or press **⌘Q** to release all routes. When a device disconnects, the app resumes its original output. Sillage reapplies the saved route when the device returns.
+Drag the slider beside an app to set its volume from 0% (muted) to 100% (original level). Each app remembers its own level, including when it follows the system output. Select **System output** and 100% to release one app’s route. Closing the window keeps routes running. Click the Dock icon to reopen it, or press **⌘Q** to release all routes. When a device disconnects, an app at full volume resumes its original output. An app with a reduced volume follows the current system output at its saved level. Sillage reapplies the saved route when the device returns.
+
+## Mixer and editions
+
+Open the menu bar mixer for a quick volume or output change. Open the full mixer to see signal paths for playing apps and select a connected output in the sidebar to filter its apps. Click a speaker beside an app to mute it and click again to restore its previous level.
+
+Free includes per-app routing, volume, mute, the quick mixer and the signal map. Pro adds named mixes. Choose **Save mix**, enter a name, then click the saved mix in the sidebar to recall its app outputs and volume levels. Apps outside that snapshot return to the defaults. A remembered app can pick up its mix settings when it next starts. The Pro store is coming soon. The planned launch offer is US$4.95 paid once for lifetime access, with a planned regular price of US$10.
 
 ## Troubleshooting
 
@@ -30,6 +36,8 @@ Use Swift 5.10 or later and a macOS 14.2 or newer SDK.
 ```sh
 ./build.sh
 ```
+
+This repository builds Sillage Free.
 
 The build script creates a locally signed app bundle at `build/Sillage.app` for the build machine’s architecture. Open `Package.swift` in Xcode to edit the project. Use the bundled app when testing audio capture so macOS can display its permission message.
 

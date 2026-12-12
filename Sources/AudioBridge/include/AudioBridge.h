@@ -5,7 +5,9 @@ NS_ASSUME_NONNULL_BEGIN
 @interface SGAudioRoute : NSObject
 + (nullable instancetype)startWithProcesses:(NSArray<NSNumber *> *)processes
                                      device:(AudioDeviceID)device
-                                      error:(NSError **)error NS_SWIFT_NAME(start(processes:device:));
+                                       gain:(float)gain
+                                      error:(NSError **)error NS_SWIFT_NAME(start(processes:device:gain:));
+- (void)setGain:(float)gain;
 - (void)stop;
 @end
 

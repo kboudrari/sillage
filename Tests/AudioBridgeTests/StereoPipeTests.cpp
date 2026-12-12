@@ -36,6 +36,29 @@ int main() {
     music.render(stereo.data(), 480, 2);
     assert(stereo[0] == 0.1f && stereo[1] == 0.3f);
 
+    // Muting one route from startup must never leak a full-volume buffer.
+    StereoPipe quiet, other;
+    quiet.configure(48000, 48000, 480, 480, 0.0f);
+    other.configure(48000, 48000, 480, 480, 0.5f);
+    for (int block = 0; block < 5; ++block) {
+        quiet.capture(reinterpret_cast<AudioBufferList *>(&split));
+        other.capture(reinterpret_cast<AudioBufferList *>(&split));
+        quiet.render(stereo.data(), 480, 2);
+        other.render(mono.data(), 480, 1);
+        for (auto sample : stereo) assert(sample == 0);
+        if (block > 2) for (auto sample : mono) assert(sample == 0.125f);
+    }
+    for (float gain : {0.25f, 1.0f, 0.0f}) {
+        quiet.setGain(gain);
+        quiet.capture(reinterpret_cast<AudioBufferList *>(&split));
+        other.capture(reinterpret_cast<AudioBufferList *>(&split));
+        quiet.render(stereo.data(), 480, 2);
+        other.render(mono.data(), 480, 1);
+        assert(stereo[0] != gain * 0.75f); // The transition is smoothed.
+        assert(stereo[958] == gain * 0.75f && stereo[959] == gain * -0.25f);
+        for (auto sample : mono) assert(sample == 0.125f);
+    }
+
     // Check pitch/time conversion using a real waveform over many ring wraps.
     StereoPipe resampler;
     resampler.configure(44100, 48000, 441, 480);
@@ -52,5 +75,5 @@ int main() {
         }
     }
     assert(std::abs(crossings - 440) <= 1);
-    std::cout << "OK: isolation, stereo/mono, 44.1/48 kHz, pitch, underrun, overflow and wraparound.\n";
+    std::cout << "OK: independent volume, mute, gain transitions, isolation, stereo/mono, 44.1/48 kHz, pitch, underrun, overflow and wraparound.\n";
 }

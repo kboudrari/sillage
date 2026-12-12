@@ -16,12 +16,22 @@ class StereoPipe {
     double position = 0, ratio = 1, correction = 0;
     uint64_t target = 1024;
     bool primed = false;
+    static_assert(std::atomic<float>::is_always_lock_free);
+    std::atomic<float> targetGain{1.0f};
+    float currentGain = 1.0f, gainStep = 1.0f;
 
 public:
-    void configure(double sourceRate, double sinkRate, uint32_t inputBlock, uint32_t outputBlock) {
+    void configure(double sourceRate, double sinkRate, uint32_t inputBlock, uint32_t outputBlock, float initialGain = 1.0f) {
+        setGain(initialGain);
+        currentGain = targetGain.load(std::memory_order_relaxed);
+        gainStep = static_cast<float>(1.0 / std::max(1.0, sinkRate * 0.005));
         ratio = sourceRate / sinkRate;
         target = std::clamp<uint64_t>(std::max<double>({sourceRate * 0.025, 2.0 * inputBlock,
                                                         2.0 * outputBlock * ratio}), 64, capacity / 3);
+    }
+
+    void setGain(float gain) {
+        targetGain.store(std::clamp(gain, 0.0f, 1.0f), std::memory_order_relaxed);
     }
 
     void capture(const AudioBufferList *input) {
@@ -56,6 +66,7 @@ public:
         // Gently track independent device clocks around the nominal rate ratio.
         const double error = (available - target) / target;
         correction += 0.02 * (std::clamp(error * 0.003, -0.005, 0.005) - correction);
+        const float gain = targetGain.load(std::memory_order_relaxed);
         const double step = ratio * (1 + correction);
         for (uint32_t n = 0; n < frames; ++n) {
             const auto i = static_cast<uint64_t>(position);
@@ -64,8 +75,11 @@ public:
             const auto &a = ring[i % capacity], &b = ring[(i + 1) % capacity];
             const float l = a.left + (b.left - a.left) * t;
             const float r = a.right + (b.right - a.right) * t;
-            output[n * channels] = channels == 1 ? (l + r) * 0.5f : l;
-            if (channels > 1) output[n * channels + 1] = r;
+            // Slew over at most five milliseconds to avoid clicks when the slider moves.
+            if (currentGain < gain) currentGain = std::min(gain, currentGain + gainStep);
+            else if (currentGain > gain) currentGain = std::max(gain, currentGain - gainStep);
+            output[n * channels] = currentGain * (channels == 1 ? (l + r) * 0.5f : l);
+            if (channels > 1) output[n * channels + 1] = currentGain * r;
             position = std::min<double>(end, position + step);
         }
         consumed.store(static_cast<uint64_t>(position), std::memory_order_release);

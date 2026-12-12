@@ -48,10 +48,10 @@ OSStatus render(void *context, AudioUnitRenderActionFlags *, const AudioTimeStam
     StereoPipe _pipe;
 }
 
-+ (instancetype)startWithProcesses:(NSArray<NSNumber *> *)processes device:(AudioDeviceID)device error:(NSError **)error {
++ (instancetype)startWithProcesses:(NSArray<NSNumber *> *)processes device:(AudioDeviceID)device gain:(float)gain error:(NSError **)error {
     SGAudioRoute *route = [[self alloc] init];
     NSString *stage = nil;
-    OSStatus status = [route connect:processes device:device stage:&stage];
+    OSStatus status = [route connect:processes device:device gain:gain stage:&stage];
     if (status == noErr) return route;
     [route stop];
     NSString *message = [NSString stringWithFormat:@"%@ (Core Audio %d).", stage, (int)status];
@@ -60,7 +60,7 @@ OSStatus render(void *context, AudioUnitRenderActionFlags *, const AudioTimeStam
     return nil;
 }
 
-- (OSStatus)connect:(NSArray<NSNumber *> *)processes device:(AudioDeviceID)device stage:(NSString **)stage {
+- (OSStatus)connect:(NSArray<NSNumber *> *)processes device:(AudioDeviceID)device gain:(float)gain stage:(NSString **)stage {
     *stage = @"Audio capture unavailable. Check system audio recording permission";
     if (!processes.count) return kAudio_ParamError;
     CATapDescription *tap = [[CATapDescription alloc] initStereoMixdownOfProcesses:processes];
@@ -122,7 +122,7 @@ OSStatus render(void *context, AudioUnitRenderActionFlags *, const AudioTimeStam
     UInt32 inputBlock = 512, outputBlock = 512;
     readValue(_aggregate, kAudioDevicePropertyBufferFrameSize, inputBlock);
     readValue(device, kAudioDevicePropertyBufferFrameSize, outputBlock);
-    _pipe.configure(source.mSampleRate, sink.mSampleRate, inputBlock, outputBlock);
+    _pipe.configure(source.mSampleRate, sink.mSampleRate, inputBlock, outputBlock, gain);
     AURenderCallbackStruct callback{render, &_pipe};
     status = AudioUnitSetProperty(_output, kAudioUnitProperty_SetRenderCallback, kAudioUnitScope_Input, 0,
                                   &callback, sizeof(callback));
@@ -137,6 +137,8 @@ OSStatus render(void *context, AudioUnitRenderActionFlags *, const AudioTimeStam
     if (status) return status;
     return AudioDeviceStart(_aggregate, _captureProc);
 }
+
+- (void)setGain:(float)gain { _pipe.setGain(gain); }
 
 - (void)stop {
     if (_captureProc) {

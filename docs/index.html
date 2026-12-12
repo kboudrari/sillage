@@ -1,20 +1,53 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sillage — Per-app audio routing for Mac</title><meta name="description" content="Play Spotify on your Bluetooth speaker while your browser stays on your Mac. Choose an output for each app with Sillage, a free macOS utility.">
+<title>Sillage — Per-app audio routing for Mac</title><meta name="description" content="Play Spotify on your Bluetooth speaker while your browser stays on your Mac. Route, mute and adjust each Mac app with Sillage Free. Save and recall complete mixes with Sillage Pro.">
 <link rel="canonical" href="https://kboudrari.github.io/sillage/">
-<meta property="og:type" content="website"><meta property="og:title" content="Sillage — Per-app audio routing for Mac"><meta property="og:description" content="Play Spotify on your Bluetooth speaker while your browser stays on your Mac. Choose an output for each app with Sillage, a free macOS utility."><meta property="og:url" content="https://kboudrari.github.io/sillage/"><meta property="og:image" content="https://kboudrari.github.io/sillage/assets/share.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="Sillage — Per-app audio routing for Mac"><meta property="og:description" content="Play Spotify on your Bluetooth speaker while your browser stays on your Mac. Route, mute and adjust each Mac app with Sillage Free. Save and recall complete mixes with Sillage Pro."><meta property="og:url" content="https://kboudrari.github.io/sillage/"><meta property="og:image" content="https://kboudrari.github.io/sillage/assets/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/sillage.png"><link rel="stylesheet" href="assets/site.css"><script defer src="assets/signal.js"></script></head>
 <body id="top"><a class="skip" href="#main">Skip to content</a>
-<header><a class="brand" href="#top"><img src="assets/sillage.png" width="37" height="37" alt="">Sillage</a><nav aria-label="Main navigation"><a class="local-nav" href="#setup">How it works</a><a href="https://github.com/kboudrari/sillage">GitHub</a></nav></header>
+<header><a class="brand" href="#top"><img src="assets/sillage.png" width="37" height="37" alt="">Sillage</a><nav aria-label="Main navigation"><a class="local-nav" href="#setup">How it works</a><a href="#editions">Pricing</a><a href="https://github.com/kboudrari/sillage">GitHub</a></nav></header>
 <main id="main"><section class="hero"><div class="hero-copy"><h1>One Mac.<br><em>Two soundtracks.</em></h1>
-<p>Spotify on your Bluetooth speaker. A video on your Mac speakers. Sillage lets you pick where each app plays, at the same time.</p>
-<div class="hero-actions"><a class="button" href="https://github.com/kboudrari/sillage/releases/download/v0.1.1/Sillage-0.1.1-Apple-Silicon.zip"><i class="download-icon" aria-hidden="true"></i>Download for Mac</a><a class="text-link" href="https://github.com/kboudrari/sillage">View source</a></div>
-<p class="compat">macOS 14.2+ &nbsp;·&nbsp; Apple Silicon &nbsp;·&nbsp; Free</p></div>
-<figure class="console"><figcaption class="console-head"><strong>Signal routing</strong><span>Interactive demo</span></figcaption>
+<p>Spotify on your Bluetooth speaker. A video on your Mac speakers. See both signal paths, pick an output for each app and adjust their volumes independently.</p>
+<div class="hero-actions"><a class="button" href="https://github.com/kboudrari/sillage/releases/download/v0.2.0/Sillage-Free-0.2.0-Apple-Silicon.zip"><i class="download-icon" aria-hidden="true"></i>Download Sillage Free</a><a class="text-link" href="#editions">Compare editions</a></div>
+<p class="compat">macOS 14.2+ &nbsp;·&nbsp; Apple Silicon &nbsp;·&nbsp; v0.2.0</p></div>
+<figure class="mixer-shot">
+  <a href="assets/mixer-free-020.png" aria-label="View the Sillage Free mixer screenshot at full size">
+    <img src="assets/mixer-free-020.png" width="1840" height="1080"
+         alt="Sillage Free shows Safari playing on the Mac speakers and Spotify playing at 38% on a Bluetooth speaker. Each app has its own volume, mute and output controls.">
+  </a>
+  <figcaption>Sillage Free 0.2.0 on macOS · Example routes</figcaption>
+</figure></section>
+<section class="pricing" id="editions" aria-labelledby="edition-title">
+  <h2 class="section-title" id="edition-title">Choose your edition</h2>
+  <div class="edition-list">
+    <article class="edition">
+      <h3>Sillage Free</h3>
+      <p class="price">$0</p>
+      <p>Choose where each app plays. Adjust its volume or mute it from your menu bar. Open the mixer to trace the sound to each speaker.</p>
+      <a class="text-link" href="https://github.com/kboudrari/sillage/releases/download/v0.2.0/Sillage-Free-0.2.0-Apple-Silicon.zip">Download Free for Mac</a>
+    </article>
+    <article class="edition pro">
+      <h3>Sillage Pro</h3>
+      <p class="price">$4.95 <span>USD · lifetime</span></p>
+      <p>Everything in Free, plus saved mixes. Name your setup for work, calls or music and restore all its volumes and outputs in one click.</p>
+      <p class="offer"><strong>Coming soon.</strong> One-time launch price. Planned regular price: $10 USD.</p>
+    </article>
+  </div>
+</section>
+<section class="walkthrough" id="setup" aria-labelledby="guide-title">
+  <div>
+    <h2 class="section-title" id="guide-title">How it works</h2>
+    <ol>
+      <li><strong>Connect a speaker.</strong> Pair it with your Mac and start playback in two apps.</li>
+      <li><strong>Choose each destination.</strong> In Sillage, pick the Bluetooth speaker for Spotify and the Mac speakers for your browser.</li>
+      <li><strong>Balance the two.</strong> Drag an app’s volume slider or click its speaker icon to mute it.</li>
+    </ol>
+  </div>
+  <figure class="console"><figcaption class="console-head"><strong>Signal routing</strong><span>Interactive demo</span></figcaption>
 <div class="console-body" aria-hidden="true"><div class="column-names"><span>App</span><span>Output</span></div>
 <div class="plot"><div class="terminals source"><div class="terminal music"><span aria-hidden="true" class="channel-mark">♫</span><span class="name">Spotify</span><i class="port"></i></div><div class="terminal web"><span aria-hidden="true" class="channel-mark">◎</span><span class="name">Browser</span><i class="port"></i></div></div><canvas class="wire-area"></canvas><div class="terminals dest"><div class="terminal"><i class="port"></i><span>Bluetooth speaker</span></div><div class="terminal"><i class="port"></i><span>Mac speakers</span></div></div></div></div>
-<div class="console-foot"><small>Try a different output in this demo</small><div class="controls"><label><span class="app-name">Spotify</span><span class="select"><select disabled><option value="0" selected>Bluetooth speaker</option><option value="1">Mac speakers</option></select></span></label><label><span class="app-name">Browser</span><span class="select"><select disabled><option value="0">Bluetooth speaker</option><option value="1" selected>Mac speakers</option></select></span></label></div><span class="route-status sr" aria-live="polite"></span></div></figure></section>
-<section class="guide" id="setup"><h2 class="section-title">How it works</h2><div class="steps"><article><h3>Connect your speaker</h3><p>Pair your Bluetooth speaker with your Mac. Leave your Mac speakers available for the other app.</p></article><article><h3>Play both sources</h3><p>Start a track in Spotify and a video in your browser. Open Sillage to see both audio sources.</p></article><article><h3>Pick an output per app</h3><p>Select a device next to each app. Sillage remembers your choices and reapplies them when the speaker reconnects.</p></article></div></section>
-<section class="faq"><h2 class="section-title">Before you install</h2><div class="answer"><details><summary>What do I need to install Sillage?</summary><p>The download is for Apple Silicon Macs running macOS 14.2 or later. Unzip it and move Sillage to Applications. This release is locally signed and has not been notarized by Apple. You can also <a href="https://github.com/kboudrari/sillage#build-from-source">build it from source</a>.</p></details><details><summary>Why does macOS ask for audio recording access?</summary><p>Sillage uses Apple’s Core Audio taps to forward the selected app’s sound to another device. Samples stay in memory on your Mac. Sillage does not save recordings.</p></details><details><summary>Can I route individual browser tabs?</summary><p>Tabs sharing a browser audio process follow the same output. Use the Spotify desktop app and a separate browser for the setup shown above.</p></details><details><summary>How do I go back to normal playback?</summary><p>Choose the system output in an app’s menu, or quit Sillage to release all routes. Closing the window lets your routes keep running.</p></details></div></section></main>
-<footer><a class="brand" href="#top"><img src="assets/sillage.png" width="37" height="37" alt="">Sillage</a><div class="links"><a href="https://github.com/kboudrari/sillage/releases/tag/v0.1.1">Release notes</a><a href="https://github.com/kboudrari/sillage/issues">Feedback</a></div></footer>
+<div class="console-foot"><small>Try a different output in this demo</small><div class="controls"><label><span class="app-name">Spotify</span><span class="select"><select disabled><option value="0" selected>Bluetooth speaker</option><option value="1">Mac speakers</option></select></span></label><label><span class="app-name">Browser</span><span class="select"><select disabled><option value="0">Bluetooth speaker</option><option value="1" selected>Mac speakers</option></select></span></label></div><span class="route-status sr" aria-live="polite"></span></div></figure>
+</section>
+<section class="faq"><h2 class="section-title">Before you install</h2><div class="answer"><details><summary>What do I need to install Sillage?</summary><p>The free download is for Apple Silicon Macs running macOS 14.2 or later. Unzip it and move Sillage to Applications. This release is locally signed and has not been notarized by Apple. You can also <a href="https://github.com/kboudrari/sillage#build-from-source">build it from source</a>.</p></details><details><summary>Why does macOS ask for audio recording access?</summary><p>Sillage uses Apple’s Core Audio taps to forward the selected app’s sound to another device. Samples stay in memory on your Mac. Sillage does not save recordings.</p></details><details><summary>Can I route individual browser tabs?</summary><p>Tabs sharing a browser audio process follow the same output. Use the Spotify desktop app and a separate browser for the setup shown above.</p></details><details><summary>How do I go back to normal playback?</summary><p>Select System output and set the app to 100% to release its route, or quit Sillage to release all routes. Closing the window lets your routes keep running.</p></details></div></section></main>
+<footer><a class="brand" href="#top"><img src="assets/sillage.png" width="37" height="37" alt="">Sillage</a><div class="links"><a href="https://github.com/kboudrari/sillage/releases/tag/v0.2.0">Release notes</a><a href="https://github.com/kboudrari/sillage/issues">Feedback</a></div></footer>
 </body></html>
