@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+    <key>CFBundleIdentifier</key><string>audio.sillage.mac</string>
+    <key>CFBundleName</key><string>Sillage</string>
+    <key>CFBundleDisplayName</key><string>Sillage</string>
+    <key>CFBundleExecutable</key><string>Sillage</string>
+    <key>CFBundleIconFile</key><string>Sillage.icns</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>0.1.0</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>CFBundleDevelopmentRegion</key><string>fr</string>
+    <key>LSMinimumSystemVersion</key><string>14.2</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSAudioCaptureUsageDescription</key><string>Sillage utilise l’audio de l’application choisie pour le lire sur la sortie sélectionnée.</string>
+</dict></plist>
