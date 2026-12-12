@@ -61,7 +61,7 @@ OSStatus render(void *context, AudioUnitRenderActionFlags *, const AudioTimeStam
 }
 
 - (OSStatus)connect:(NSArray<NSNumber *> *)processes device:(AudioDeviceID)device stage:(NSString **)stage {
-    *stage = @"Capture audio indisponible. Vérifiez l’autorisation d’enregistrement audio du système";
+    *stage = @"Audio capture unavailable. Check system audio recording permission";
     if (!processes.count) return kAudio_ParamError;
     CATapDescription *tap = [[CATapDescription alloc] initStereoMixdownOfProcesses:processes];
     tap.name = @"Sillage";
@@ -70,7 +70,7 @@ OSStatus render(void *context, AudioUnitRenderActionFlags *, const AudioTimeStam
     OSStatus status = AudioHardwareCreateProcessTap(tap, &_tap);
     if (status) return status;
 
-    *stage = @"Création de l’entrée audio privée impossible";
+    *stage = @"Could not create a private audio input";
     CFStringRef tapUID = nullptr;
     status = readValue(_tap, kAudioTapPropertyUID, tapUID);
     if (status || !tapUID) return status ?: kAudio_ParamError;
@@ -84,7 +84,7 @@ OSStatus render(void *context, AudioUnitRenderActionFlags *, const AudioTimeStam
     };
     status = AudioHardwareCreateAggregateDevice((__bridge CFDictionaryRef)composition, &_aggregate);
     if (status) return status;
-    *stage = @"Format de capture incompatible";
+    *stage = @"Unsupported capture format";
     AudioStreamID stream = 0;
     // HAL may publish the new aggregate before its input stream becomes available.
     for (int attempt = 0; attempt < 30 && !stream; ++attempt) {
@@ -98,7 +98,7 @@ OSStatus render(void *context, AudioUnitRenderActionFlags *, const AudioTimeStam
     if (source.mFormatID != kAudioFormatLinearPCM || !(source.mFormatFlags & kAudioFormatFlagIsFloat) ||
         source.mBitsPerChannel != 32 || source.mSampleRate <= 0) return kAudioUnitErr_FormatNotSupported;
 
-    *stage = @"Ouverture de la sortie impossible";
+    *stage = @"Could not open the output device";
     AudioComponentDescription hal{kAudioUnitType_Output, kAudioUnitSubType_HALOutput,
                                   kAudioUnitManufacturer_Apple, 0, 0};
     auto component = AudioComponentFindNext(nullptr, &hal);
@@ -132,7 +132,7 @@ OSStatus render(void *context, AudioUnitRenderActionFlags *, const AudioTimeStam
     status = AudioOutputUnitStart(_output);
     if (status) return status;
     // Start capture last: the original output stays audible until the sink is ready.
-    *stage = @"Démarrage de la capture impossible. Vérifiez l’autorisation audio de Sillage dans Réglages Système";
+    *stage = @"Could not start capture. Check Sillage’s audio permission in System Settings";
     status = AudioDeviceCreateIOProcID(_aggregate, capture, &_pipe, &_captureProc);
     if (status) return status;
     return AudioDeviceStart(_aggregate, _captureProc);

@@ -18,7 +18,7 @@ struct Panel: View {
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Sillage").font(.system(size: 28, weight: .semibold, design: .rounded))
-                    Text("Une sortie audio pour chaque application.").foregroundStyle(.secondary)
+                    Text("Choose an audio output for each app.").foregroundStyle(.secondary)
                 }
                 Spacer()
             }.padding(.bottom, 23)
@@ -26,22 +26,22 @@ struct Panel: View {
             HStack(spacing: 12) {
                 let device = view.inventory.outputs.first { $0.device == view.inventory.defaultID }
                 Image(systemName: device?.symbol ?? "speaker").font(.title3).foregroundStyle(accent)
-                Text("Sortie du système").fontWeight(.medium)
+                Text("System output").fontWeight(.medium)
                 Spacer()
-                Text(device?.name ?? "Indisponible").foregroundStyle(.secondary).lineLimit(1)
+                Text(device?.name ?? "Unavailable").foregroundStyle(.secondary).lineLimit(1)
             }.padding(14).background(accent.opacity(0.08), in: RoundedRectangle(cornerRadius: 10))
 
             HStack {
                 Text("Applications").font(.title3.weight(.semibold))
                 Spacer()
-                Toggle("Afficher toutes les apps", isOn: $showAll).toggleStyle(.switch).controlSize(.small)
+                Toggle("Show all apps", isOn: $showAll).toggleStyle(.switch).controlSize(.small)
             }.padding(.top, 24).padding(.bottom, 12)
 
             if apps.isEmpty {
                 VStack(spacing: 10) {
                     Image(systemName: "waveform").font(.largeTitle).foregroundStyle(accent)
-                    Text("En attente d’une application audio").font(.headline)
-                    Text("Lancez un morceau ou une vidéo pour choisir sa sortie.").foregroundStyle(.secondary)
+                    Text("Waiting for an audio app").font(.headline)
+                    Text("Play a song or video to choose its output.").foregroundStyle(.secondary)
                 }.frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 ScrollView {
@@ -74,17 +74,17 @@ struct Panel: View {
                     Text(detail(app, state)).font(.caption).foregroundStyle(state == .routed ? accent : .secondary)
                 }
                 Spacer(minLength: 6)
-                Picker("Sortie de " + app.name, selection: Binding(
+                Picker("Output for " + app.name, selection: Binding(
                     get: { choice?.uid ?? "" },
                     set: { uid in model.router.choose(app.id, view.inventory.outputs.first { $0.id == uid }) }
                 )) {
-                    Text("Sortie du système").tag("")
+                    Text("System output").tag("")
                     Divider()
                     ForEach(view.inventory.outputs) { output in
                         Text(output.name).tag(output.id)
                     }
                     if let choice, !view.inventory.outputs.contains(where: { $0.id == choice.uid }) {
-                        Text(choice.name + " · déconnectée").tag(choice.uid)
+                        Text(choice.name + " · disconnected").tag(choice.uid)
                     }
                 }.labelsHidden().frame(width: 215)
             }
@@ -92,7 +92,7 @@ struct Panel: View {
                 HStack(alignment: .top) {
                     Text(message).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                     Spacer()
-                    Button("Réessayer") { model.router.retry(app.id) }.controlSize(.small)
+                    Button("Retry") { model.router.retry(app.id) }.controlSize(.small)
                 }.padding(.leading, 46)
             }
         }.padding(.horizontal, 14).padding(.vertical, 12)
@@ -100,11 +100,11 @@ struct Panel: View {
 
     private func detail(_ app: SoundApp, _ state: RouteState?) -> String {
         switch state {
-        case .routed: return app.playing ? "En lecture sur la sortie choisie" : "Sortie prête"
-        case .disconnected: return "Sortie déconnectée · son d’origine"
-        case .waiting: return "En attente du flux audio"
-        case .failed: return "Routage interrompu"
-        case nil: return app.playing ? "En lecture" : "En veille"
+        case .routed: return app.playing ? "Playing on selected output" : "Output ready"
+        case .disconnected: return "Output disconnected · using original output"
+        case .waiting: return "Waiting for audio"
+        case .failed: return "Routing interrupted"
+        case nil: return app.playing ? "Playing" : "Idle"
         }
     }
 }

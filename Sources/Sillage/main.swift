@@ -23,8 +23,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let menu = NSMenu()
         let item = menu.addItem(withTitle: "Sillage", action: nil, keyEquivalent: "")
         let actions = NSMenu()
-        actions.addItem(withTitle: "Afficher Sillage", action: #selector(show), keyEquivalent: "0").target = self
-        actions.addItem(withTitle: "Quitter Sillage", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        actions.addItem(withTitle: "Show Sillage", action: #selector(show), keyEquivalent: "0").target = self
+        actions.addItem(withTitle: "Quit Sillage", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         item.submenu = actions
         NSApp.mainMenu = menu
         show()
